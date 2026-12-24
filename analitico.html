@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#092a24">
+  <title>Analítico • Feliz Natal</title>
+  <style>
+    :root { color-scheme:dark; font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; color:#fff9ea; background:#061b18; }
+    * { box-sizing:border-box; } body { margin:0; min-height:100vh; background:radial-gradient(circle at 85% 0,#28624b 0,transparent 34rem),radial-gradient(circle at 4% 100%,#4a151c 0,transparent 35rem),#061b18; }
+    main { width:min(1160px,100%); margin:auto; padding:clamp(16px,3vw,34px); }
+    h1,h2,p { margin:0; } h1 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.04em; } h2 { font-size:1.14rem; }
+    .eyebrow { color:#e8c476; font-size:.8rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    .sub { color:#b8d2c5; margin-top:6px; } .top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:12px 0 24px; }
+    .panel,.metric { background:#12372e; border:1px solid #376a57; border-radius:18px; box-shadow:0 12px 35px #0003; }
+    .panel { padding:clamp(16px,2vw,24px); } .login { max-width:440px; margin:8vh auto 0; }
+    .login h2 { font-size:1.55rem; margin-bottom:10px; } .login p { color:#c8dacd; margin-bottom:20px; }
+    label { display:block; font-weight:650; } input { display:block; width:100%; min-height:46px; margin-top:6px; padding:9px 12px; color:#fff; background:#0a2620; border:1px solid #83a596; border-radius:10px; font:inherit; }
+    input:focus-visible,button:focus-visible { outline:3px solid #e8c476; outline-offset:3px; }
+    button { border:0; border-radius:10px; min-height:46px; padding:10px 16px; background:#e8c476; color:#152b22; font:700 1rem system-ui; cursor:pointer; }
+    button.secondary { background:#2b5849; color:#fff9ea; } button:disabled { opacity:.6; cursor:wait; } .login button { width:100%; margin-top:18px; }
+    #status { color:#f2cf82; min-height:1.5em; margin-bottom:12px; }
+    .notice { color:#c8dacd; font-size:.9rem; background:#234c3d; border-left:4px solid #e8c476; border-radius:8px; padding:10px 14px; margin-bottom:18px; }
+    .filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:18px; } .filters label { flex:1 1 170px; } .filters button { flex:0 0 auto; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .metric { padding:19px; } .metric strong { display:block; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.15; } .metric span { color:#c8dacd; font-size:.87rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; } .wide { grid-column:1/-1; }
+    .heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; } .heading small { color:#b8d2c5; }
+    .bars { display:flex; align-items:end; gap:5px; min-height:156px; padding-top:16px; border-bottom:1px solid #5c826e; }
+    .bar-wrap { flex:1; min-width:0; text-align:center; } .bar { min-height:3px; border-radius:6px 6px 0 0; background:linear-gradient(#f2cf82,#a3323b); } .bar-wrap small { display:block; color:#bfd1c4; white-space:nowrap; font-size:.65rem; margin-top:5px; }
+    .table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; min-width:500px; } th,td { padding:10px 7px; border-bottom:1px solid #356253; text-align:left; } th { color:#f2cf82; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; } td { font-size:.92rem; }
+    .num { text-align:right; } .muted { color:#b8d2c5; font-size:.85rem; } [hidden] { display:none!important; }
+    @media(max-width:760px) { .grid { grid-template-columns:1fr; } .wide { grid-column:auto; } }
+    @media(max-width:540px) { .metrics { grid-template-columns:1fr; } .metric { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:13px 17px; } .filters button { width:100%; } .bar-wrap:nth-child(even) small { opacity:0; } }
+  </style>
+  <script src="assets/local-dashboard.js?v=1" defer></script>
+</head>
+<body><main>
+  <div class="eyebrow">Painel local • Feliz Natal</div>
+  <header class="top"><div><h1>Visitas do cartão</h1><p class="sub">Histórico, dias e reaberturas.</p></div><button id="logout" class="secondary" type="button" hidden>Sair</button></header>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="login-panel" class="panel login"><h2>Entrar no analítico</h2><p>Informe a senha de quatro dígitos.</p>
+    <form id="login-form"><label for="pin">Senha</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required><button type="submit">Abrir painel</button></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="notice">Os dados abaixo pertencem somente a este navegador. Acessos feitos em outros celulares não aparecem aqui.</div>
+    <form id="filters" class="panel filters"><label>De <input id="from" type="date" required></label><label>Até <input id="to" type="date" required></label><button type="submit">Consultar</button><button id="export" class="secondary" type="button">Exportar JSON</button></form>
+    <div class="metrics"><div class="metric"><strong id="total">0</strong><span>Aberturas no período</span></div><div class="metric"><strong id="unique">0</strong><span>Navegadores distintos</span></div><div class="metric"><strong id="days-count">0</strong><span>Dias com visitas</span></div></div>
+    <div class="grid">
+      <section class="panel wide"><div class="heading"><h2>Últimos 14 dias</h2><small>Aberturas por dia</small></div><div id="chart" class="bars" role="img" aria-label="Gráfico de aberturas nos últimos 14 dias"></div></section>
+      <section class="panel"><div class="heading"><h2>Por dia</h2></div><div class="table-wrap"><table><thead><tr><th>Data</th><th class="num">Aberturas</th><th class="num">Navegadores</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+      <section class="panel"><div class="heading"><h2>Por navegador</h2></div><div class="table-wrap"><table><thead><tr><th>Código</th><th class="num">Aberturas</th><th>Última visita</th></tr></thead><tbody id="visitors"></tbody></table></div></section>
+      <section class="panel wide"><div class="heading"><h2>Cidade e estado por dia</h2></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Localização estimada</th><th class="num">Aberturas</th><th class="num">Navegadores</th></tr></thead><tbody id="day-places"></tbody></table></div></section>
+      <section class="panel"><div class="heading"><h2>Cidade e estado estimados</h2></div><div class="table-wrap"><table><thead><tr><th>Localização</th><th class="num">Aberturas</th></tr></thead><tbody id="locations"></tbody></table></div></section>
+      <section class="panel"><div class="heading"><h2>Entradas recentes</h2></div><div class="table-wrap"><table><thead><tr><th>Quando</th><th>Código</th><th>Localização</th></tr></thead><tbody id="recent"></tbody></table></div></section>
+    </div>
+    <p class="muted" style="margin:22px 0">Cidade e estado são estimados pelo IP via ipwho.is e podem estar incorretos. Quando a consulta falha, aparece o fuso do aparelho, que não identifica município. O código representa um navegador; limpar seus dados ou usar outro aparelho cria outro código. O histórico pode desaparecer se os dados do navegador forem apagados. A senha bloqueia apenas a tela, não protege os dados contra quem inspecionar este aparelho.</p>
+  </section>
+</main></body></html>
