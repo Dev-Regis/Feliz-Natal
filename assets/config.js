@@ -5,5 +5,5 @@
  */
 window.CARTAO_CONFIG = {
   publicBaseUrl: "",
-  defaultName: "Nair"
+  defaultName: "Seu nome"
 };
