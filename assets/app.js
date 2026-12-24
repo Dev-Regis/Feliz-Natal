@@ -106,7 +106,7 @@
     return url.href;
   }
   const cardUrl = publicCardUrl();
-  const message = ` 🎁 *${name}*\n*Eu sou o primeiro a te enviar esta mensagem.*\n*Por favor, responda depois de ver isto*\n 🎄 🎅🏻 \n${cardUrl || ""}`;
+  const message = `🎁 *${name}*\n*Eu sou o primeiro a te enviar esta mensagem.*\n*Por favor, responda depois de ver isto*\n🎄 🎅🏻\n${cardUrl || ""}`;
   const shareLinks = window.CARTAO_SHARING.whatsappLinks(message, {
     userAgent: navigator.userAgent,
     platform: navigator.platform,
